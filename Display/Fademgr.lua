@@ -50,7 +50,9 @@ local FadeIn, FadeOut = L.UIFrameFadeIn, L.UIFrameFadeOut
 function L.ToggleIgnoreFrame(frame, ignore)
 	if frame then
 		__cacheAlphaIgnored[frame] = ignore
-		frame:SetIgnoreParentAlpha(ignore)
+		if L.frame.ignoredFadeFrames then
+			frame:SetIgnoreParentAlpha(ignore)
+		end
 	end
 end
 
@@ -73,10 +75,9 @@ end
 
 -- Restore the temporary changes on release.
 local function RestoreFadedFrames(self)
-	FadeIn(UIParent, 0.5, UIParent:GetAlpha(), 1)
-
 	local framesToIgnore = self.ignoredFadeFrames
 	if framesToIgnore then
+		FadeIn(UIParent, 0.5, UIParent:GetAlpha(), 1)
 		for frame, ignoreParentAlpha in pairs(framesToIgnore) do
 			frame:SetIgnoreParentAlpha(ignoreParentAlpha)
 		end

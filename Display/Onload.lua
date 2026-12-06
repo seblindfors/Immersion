@@ -307,6 +307,9 @@ L.HideFrame(QuestFrame)
 
 -- Handle custom gossip events (new in Shadowlands)
 frame.gossipHandlers = CustomGossipFrameManager and CustomGossipFrameManager.handlers or {};
+if CustomGossipFrameManager and CustomGossipFrameManager.SetBaseHandler then
+	CustomGossipFrameManager:SetBaseHandler(nop)
+end
 
 -- Anchor the real talking head to the fake talking head,
 -- make it appear IN PLACE of the fake one if the fake one isn't shown.

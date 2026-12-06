@@ -12,10 +12,12 @@ local _, L = ...
 ---------------------------------------------------------------
 
 local FADEFRAMES = {}
+local FADEINFO = setmetatable({}, { __mode = 'k' })
 local FadeManager = CreateFrame("Frame")
 
 local function FadeRemoveFrame(frame)
 	tDeleteItem(FADEFRAMES, frame)
+	FADEINFO[frame] = nil
 end
 
 local function FadeOnUpdate(self, elapsed)
@@ -23,7 +25,7 @@ local function FadeOnUpdate(self, elapsed)
 	local frame, fadeInfo
 	while FADEFRAMES[index] do
 		frame = FADEFRAMES[index]
-		fadeInfo = FADEFRAMES[index].fadeInfo
+		fadeInfo = FADEINFO[frame]
 		-- Reset the timer if there isn't one, this is just an internal counter
 		if ( not fadeInfo.fadeTimer ) then
 			fadeInfo.fadeTimer = 0
@@ -88,7 +90,7 @@ local function FadeFrame(frame, fadeInfo)
 	end
 	frame:SetAlpha(fadeInfo.startAlpha)
 
-	frame.fadeInfo = fadeInfo
+	FADEINFO[frame] = fadeInfo
 
 	local index = 1
 	while FADEFRAMES[index] do
